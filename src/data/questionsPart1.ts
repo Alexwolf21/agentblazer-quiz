@@ -39,9 +39,9 @@ const RAW_PART_1: RawQuestion[] = [
       B: 'Configure a messaging Lightning web component using standard or custom Lightning Type for Agentforce.',
       C: 'Create an Omni-Channel flow that routes messages to the agent.',
     },
-    correctAnswer: 'B',
+    correctAnswer: 'C',
     explanation:
-      'Connecting an Agentforce Service Agent to a Digital Experience site with Messaging for In-App and Web requires configuring a messaging Lightning Web Component using a standard or custom Lightning Type for Agentforce.',
+      'Connecting an Agentforce Service Agent to a Digital Experience site via Messaging for In-App and Web requires an Omni-Channel flow (using the Route Work element) to route messages to the agent. Custom Lightning Types are optional UI customizations.',
   },
   {
     id: 4,
@@ -104,9 +104,9 @@ const RAW_PART_1: RawQuestion[] = [
       B: 'Configure MuleSoft to establish a secure API tunnel between the agent and the Digital Experience site.',
       C: 'Create an Omni-Channel flow that routes messages to the agent.',
     },
-    correctAnswer: 'A',
+    correctAnswer: 'C',
     explanation:
-      'To connect an Agentforce Service Agent to a Digital Experience site with Enhanced Chat and support custom/pre-chat data, you configure a messaging Lightning Web Component using standard or custom Lightning Types for Agentforce.',
+      'An Omni-Channel flow (using the Route Work element) is required to route Enhanced Chat messages to the Service Agent. Custom Lightning Types are optional UI customizations.',
   },
   {
     id: 9,
@@ -130,9 +130,9 @@ const RAW_PART_1: RawQuestion[] = [
       B: 'Create a Flex template that takes the records in question as inputs.',
       C: 'Call a prompt-initiated flow to fetch and ground the required data.',
     },
-    correctAnswer: 'B',
+    correctAnswer: 'C',
     explanation:
-      'A Flex prompt template lets you define multiple arbitrary record or resource inputs so you can ground the prompt on Opportunity Products, nearby Events, and tone/voice examples together.',
+      'Sales Email templates cannot take arbitrary unrelated records (like "Events near the customer") directly as inputs; you must use a prompt-initiated (template-triggered) flow to query and ground that data.',
   },
   {
     id: 11,
@@ -273,9 +273,9 @@ const RAW_PART_1: RawQuestion[] = [
       B: 'Provide clear, positive instructions and use few-shot examples.',
       C: 'Use a high temperature setting to increase creative output.',
     },
-    correctAnswer: 'A',
+    correctAnswer: 'B',
     explanation:
-      'The provided question bank marks A as the answer for Q21 (note: in standard Prompt Builder best practices—and in Q92—providing clear, positive instructions and few-shot examples is recommended for consistent extraction).',
+      'Consistently extracting structured fields (product model number and quantity) requires clear, positive instructions and few-shot examples, not open-ended questions.',
   },
   {
     id: 22,

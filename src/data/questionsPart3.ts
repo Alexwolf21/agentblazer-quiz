@@ -247,9 +247,9 @@ const RAW_PART_3: RawQuestion[] = [
       B: 'Use an ensemble retriever to stitch multiple chunks back together dynamically.',
       C: 'Switch the search index configuration to use only keyword search scoring.',
     },
-    correctAnswer: 'B',
+    correctAnswer: 'A',
     explanation:
-      'An ensemble retriever can combine and stitch related chunks together so scattered tabular context is preserved for the LLM.',
+      'Tabular data losing context across chunks is an ingestion/parsing issue solved by using the Docling parser on the search index, not an ensemble retriever.',
   },
   {
     id: 110,
@@ -559,9 +559,9 @@ const RAW_PART_3: RawQuestion[] = [
       B: 'REST API merge fields',
       C: 'Apex merge fields',
     },
-    correctAnswer: 'C',
+    correctAnswer: 'A',
     explanation:
-      'The source answer key specifies C (and notes REST API merge fields). Apex merge fields / External Services can be used to call out and ground external ERP data dynamically in Prompt Builder.',
+      'External Services merge fields (or External Object Record merge fields) allow grounding external ERP data dynamically in Prompt Builder. (Note: the source key mistakenly prints "C. REST API merge fields".)',
   },
   {
     id: 134,
@@ -574,7 +574,7 @@ const RAW_PART_3: RawQuestion[] = [
     },
     correctAnswer: 'A',
     explanation:
-      'The source answer key marks A (implementing a larger chunk size preserves broader section structure; note the PDF answer line also mentions smaller chunk size as a typo).',
+      'Implementing a larger chunk size preserves broader document structure and surrounding section context for nested clauses in long legal agreements.',
   },
   {
     id: 135,

@@ -363,9 +363,9 @@ const RAW_PART_2: RawQuestion[] = [
       B: 'Only before_reasoning can guarantee the LLM is invoked before an action runs.',
       C: 'The first instruction in reasoning always runs before the LLM is invoked.',
     },
-    correctAnswer: 'A',
+    correctAnswer: 'C',
     explanation:
-      'Per the answer key, placing actions in the config block (or deterministic lifecycle configuration) is highlighted as guaranteeing execution at the start of a subagent.',
+      'In Agent Script, the config block only stores static metadata (agent_name, default_locale). Procedural instructions placed at the top of reasoning (or before_reasoning) execute deterministically before the LLM is invoked.',
   },
   {
     id: 74,
