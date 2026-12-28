@@ -4,6 +4,7 @@ import {
   CheckSquare,
   Filter,
   Grid3X3,
+  RotateCcw,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -31,6 +32,7 @@ export function App() {
   const [answers, setAnswers] = useState<Record<number, OptionKey>>({});
   const [submittedIds, setSubmittedIds] = useState<Set<number>>(() => new Set());
   const [muted, setMuted] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   const filteredQuestions = useMemo(() => {
     if (sectionFilter === 'All') return QUESTIONS;
@@ -110,8 +112,17 @@ export function App() {
     setSubmittedIds(new Set());
     setSectionFilter('All');
     setCurrentQuestionId(QUESTIONS[0].id);
+    setConfirmReset(false);
     setActiveTab('quiz');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleRequestReset = () => {
+    if (totalAttempted === 0 && Object.keys(answers).length === 0) {
+      handleRestart();
+      return;
+    }
+    setConfirmReset(true);
   };
 
   const handleJumpToQuestion = (questionId: number) => {
@@ -173,6 +184,20 @@ export function App() {
                 {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
               </button>
 
+              {/* Reset Quiz */}
+              {activeTab !== 'results' && (
+                <button
+                  type="button"
+                  onClick={handleRequestReset}
+                  aria-label="Reset quiz"
+                  title="Reset quiz"
+                  className="flex h-9 touch-manipulation cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#DCE0D8] bg-white px-2.5 text-xs font-medium text-[#4B5563] transition-colors hover:bg-[#F1F3EE] sm:px-3"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Reset</span>
+                </button>
+              )}
+
               {/* Finish / Results shortcut */}
               {activeTab !== 'results' && (
                 <button
@@ -205,6 +230,36 @@ export function App() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-3.5 pt-4 pb-24 sm:px-6 sm:py-8">
+        {/* Inline Reset Confirmation */}
+        {confirmReset && (
+          <div
+            role="alertdialog"
+            aria-label="Confirm quiz reset"
+            className="mb-4 flex flex-col gap-3 rounded-2xl border border-[#F3D2CE] bg-[#FEF6F5] p-4 sm:mb-6 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <p className="text-sm font-medium text-[#7F1D1D]">
+              Reset all progress and clear your {totalAttempted} attempted{' '}
+              {totalAttempted === 1 ? 'answer' : 'answers'}?
+            </p>
+            <div className="flex items-center gap-2 self-end sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="min-h-[38px] touch-manipulation cursor-pointer rounded-xl border border-[#DCE0D8] bg-white px-3.5 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F5F6F3]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleRestart}
+                className="min-h-[38px] touch-manipulation cursor-pointer rounded-xl bg-[#C2594B] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#A8483B]"
+              >
+                Reset Quiz
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Controls Bar: Tabs + Section Filter */}
         {activeTab !== 'results' && (
           <div className="mb-4 flex flex-col gap-2.5 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
